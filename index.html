@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipFlow v1.0.0 — Bộ Nhớ Tạm Thông Minh, Quick OCR Tiếng Việt, Tách Bảng Excel &amp; Gõ Tắt Toàn Hệ Thống Cho Windows</title>
+  <meta name="description" content="ClipFlow là trợ lý năng suất siêu nhẹ (~4 MB) cho Windows 10/11: Quản lý Clipboard vĩnh viễn (Alt+V), Chụp vùng quét chữ OCR Tiếng Việt chuẩn dấu &amp; Tách bảng sang Excel (Alt+Shift+S), Giải mã VietQR ngân hàng, Gõ tắt toàn hệ thống (/stk, /mst), Paste Stack (Ctrl+Shift+V) và Khiên bảo mật Privacy Guard." />
+  <link rel="icon" type="image/png" href="assets/clipflow-logo.png" />
+  <style>
+    :root {
+      --bg: #070d1a;
+      --bg-card: #0f172a;
+      --bg-sub: #162038;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #38bdf8;
+      --primary-strong: #0ea5e9;
+      --accent: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(920px 520px at 50% -110px, rgba(56, 189, 248, 0.18), transparent 70%),
+        radial-gradient(640px 420px at 90% 18%, rgba(129, 140, 248, 0.13), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #fff; text-decoration: none !important; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 6px 18px rgba(14,165,233,.35); }
+    .brand .flow { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); transition: color .15s; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 11px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; transition: all .18s; text-decoration: none !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      color: #fff; box-shadow: 0 10px 26px rgba(14,165,233,.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.75);
+      border-color: var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: #fff; }
+
+    /* HERO */
+    .hero { padding: 68px 0 46px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.8vw, 50px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em;
+      max-width: 860px; margin: 0 auto 18px;
+    }
+    .hero h1 .grad { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p.lead {
+      font-size: 17px; color: var(--muted); max-width: 730px; margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+    .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 13px; color: var(--muted); }
+    .hero-shot {
+      margin: 38px auto 0; max-width: 980px; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(56,189,248,.28); box-shadow: 0 30px 80px rgba(2,6,23,.75);
+      cursor: zoom-in; transition: transform .25s;
+    }
+    .hero-shot:hover { transform: translateY(-2px); }
+    .hero-shot img { width: 100%; display: block; }
+
+    /* SECTIONS */
+    section { padding: 62px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-bottom: 10px; letter-spacing: -0.015em; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* FEATURE GRID */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, rgba(15,23,42,.92), rgba(15,23,42,.65));
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: rgba(56,189,248,.45); transform: translateY(-2px); }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 14px; background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.25);
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    /* COMPARISON */
+    .compare-wrap {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-sub); font-weight: 700; color: #fff; }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: #4ade80; font-weight: 700; }
+    .no { color: #f87171; }
+
+    /* GALLERY */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .shot-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: border-color .2s, transform .2s; cursor: zoom-in;
+    }
+    .shot-card:hover { border-color: rgba(56,189,248,.5); transform: translateY(-2px); }
+    .shot-card img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
+    .shot-caption { padding: 14px 16px; }
+    .shot-caption h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .shot-caption p { font-size: 13px; color: var(--muted); }
+
+    /* HOTKEYS */
+    .hk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .hk-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .kbd {
+      align-self: flex-start; font-family: Consolas, monospace; font-weight: 700; font-size: 13px;
+      padding: 4px 10px; border-radius: 8px; background: rgba(56,189,248,.14);
+      border: 1px solid rgba(56,189,248,.35); color: #7dd3fc;
+    }
+    .hk-item span { font-size: 13.5px; color: var(--muted); }
+
+    /* DOWNLOAD */
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .dl-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .dl-card.featured { border-color: rgba(56,189,248,.55); box-shadow: 0 18px 46px rgba(14,165,233,.16); }
+    .dl-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(56,189,248,.15); color: #7dd3fc; margin-bottom: 10px;
+    }
+    .dl-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .dl-card p { font-size: 13.5px; color: var(--muted); }
+    .sha-box {
+      margin-top: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; font-size: 12.5px; color: var(--muted); overflow-x: auto;
+    }
+    .sha-box code { font-family: Consolas, monospace; color: #cbd5e1; display: block; margin-top: 6px; white-space: pre; }
+
+    /* CONTACT & FOOTER */
+    .contact-bar {
+      background: linear-gradient(135deg, rgba(14,165,233,.14), rgba(79,70,229,.16));
+      border: 1px solid rgba(56,189,248,.3); border-radius: 18px; padding: 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 42px; text-align: center;
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.9);
+      display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 14px; border: 1px solid rgba(56,189,248,.35); box-shadow: 0 30px 90px rgba(0,0,0,.8); }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/clipflow-logo.png" alt="ClipFlow Logo" />
+        <span>Clip<span class="flow">Flow</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Tính năng</a>
+        <a href="#compare">So sánh Win+V</a>
+        <a href="#screenshots">Ảnh thực tế</a>
+        <a href="#hotkeys">Phím tắt</a>
+        <a href="#download">Tải về</a>
+        <a href="#contact">Hỗ trợ</a>
+      </div>
+      <a class="btn btn-primary" href="#download">⬇ Tải ClipFlow v1.0.0</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge">✨ ClipFlow v1.0.0 • Windows 10 / 11 (64-bit) • Lõi Rust Native siêu nhẹ chỉ 4.16 MB</div>
+      <h1>Bộ Nhớ Tạm Thông Minh, <span class="grad">Quick OCR Tiếng Việt</span> &amp; Gõ Tắt Toàn Hệ Thống</h1>
+      <p class="lead">
+        Vượt xa hoàn toàn <code>Win + V</code> mặc định của Windows: Lưu lịch sử Clipboard vĩnh viễn không mất khi tắt máy, chụp vùng màn hình quét chữ Tiếng Việt chuẩn dấu &amp; tách bảng thẳng vào Excel, giải mã mã VietQR ngân hàng, gõ tắt mọi phần mềm và dán tuần tự hàng loạt chỉ với 1 phím tắt.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64-setup.exe">
+          ⬇ Tải Bản Cài Đặt Windows (.exe — 4.16 MB)
+        </a>
+        <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_Portable.exe">
+          ⚡ Tải Bản Portable (Chạy ngay — 11.46 MB)
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>✔ Song ngữ Tiếng Việt / English</span>
+        <span>✔ Dữ liệu lưu 100% cục bộ trên máy</span>
+        <span>✔ Khiên bảo mật tự xóa OTP/Mật khẩu</span>
+        <span>✔ Tự động cập nhật chính thức từ GitHub</span>
+      </div>
+
+      <div class="hero-shot" onclick="openLightbox('assets/01_clipboard_pro_dark.png')">
+        <img src="assets/01_clipboard_pro_dark.png" alt="Giao diện chính ClipFlow v1.0.0" />
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2>4 Trụ Cột Tăng Tốc Công Việc Văn Phòng</h2>
+        <p>Thiết kế cho kế toán, kinh doanh, CSKH, lập trình viên và người dùng văn phòng cần sao chép – xử lý – nhập liệu nhanh gấp 5 lần mỗi ngày.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>Smart Clipboard Vĩnh Viễn</h3>
+          <p>Lưu hàng nghìn mục chữ, ảnh chụp, đường link, SĐT/Email và mã màu HEX vào SQLite cục bộ. Tắt máy không mất dữ liệu, tìm kiếm tức thì theo nội dung hoặc tên app nguồn và xử lý nhanh 1-click (Nối dòng PDF, lọc SĐT/Email, đổi chữ HOA/thường).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3>Quick OCR, Tách Bảng Excel &amp; VietQR</h3>
+          <p>Nhấn <code>Alt + Shift + S</code> kéo chọn bất kỳ vùng màn hình nào (hỗ trợ đa màn hình) để quét chữ Tiếng Việt chuẩn dấu, tách bảng có đường kẻ thẳng vào Excel (<code>Ctrl+V</code> chia ô chuẩn), hoặc giải mã ngay Ngân hàng + Số tài khoản từ mã VietQR.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Gõ Tắt Toàn Hệ Thống (Snippets)</h3>
+          <p>Gõ <code>/stk</code>, <code>/mst</code>, <code>/chao</code>, <code>/sig</code> + Space/Tab/Enter ở bất kỳ phần mềm nào (Zalo, Word, Excel, Chrome...) để tự động bung mẫu hoàn chỉnh kèm biến động <code>{date}</code>, <code>{time}</code>, <code>{clipboard}</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>Paste Stack &amp; Privacy Guard</h3>
+          <p>Gom nhiều ô bằng <code>Alt + Shift + C</code> rồi dán tuần tự 1→2→3→4 bằng <code>Ctrl + Shift + V</code> kèm Mini HUD góc màn hình. Khiên Privacy Guard tự nhận diện OTP/mật khẩu để tự hủy sau 60 giây và bỏ qua các trình quản lý mật khẩu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Vì Sao ClipFlow Vượt Trội Hơn Windows Clipboard (<code>Win + V</code>)?</h2>
+        <p>Những tính năng thiết yếu mỗi ngày mà bộ nhớ tạm mặc định của Windows hoàn toàn không có.</p>
+      </div>
+      <div class="compare-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tính năng thực tế</th>
+              <th>Windows Clipboard (Win+V)</th>
+              <th>ClipFlow v1.0.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lưu lịch sử vĩnh viễn sau khi tắt/khởi động lại máy</td>
+              <td class="no">✖ Mất sạch khi tắt máy (giới hạn 25 mục)</td>
+              <td class="yes">✔ Lưu SQLite vĩnh viễn hàng nghìn mục</td>
+            </tr>
+            <tr>
+              <td>Tìm kiếm nhanh theo từ khóa &amp; tên phần mềm đã copy</td>
+              <td class="no">✖ Không có ô tìm kiếm</td>
+              <td class="yes">✔ Tìm tức thì trong &lt;10ms + lọc theo 7 loại</td>
+            </tr>
+            <tr>
+              <td>Chụp màn hình Quét chữ Tiếng Việt, Tách Bảng Excel &amp; Giải mã VietQR</td>
+              <td class="no">✖ Không có</td>
+              <td class="yes">✔ Tích hợp 1 phím tắt Alt+Shift+S (hỗ trợ đa màn hình)</td>
+            </tr>
+            <tr>
+              <td>Xử lý văn bản 1-Click (Nối dòng PDF, Lọc SĐT, Lọc Email, Đổi chữ HOA)</td>
+              <td class="no">✖ Không có</td>
+              <td class="yes">✔ 8 công cụ Smart Transform ngay trong khung xem trước</td>
+            </tr>
+            <tr>
+              <td>Gõ tắt toàn hệ thống (<code>/stk</code>, <code>/mst</code>) &amp; Dán tuần tự Paste Stack</td>
+              <td class="no">✖ Không có</td>
+              <td class="yes">✔ Gõ tắt mọi app + Paste Stack (Ctrl+Shift+V)</td>
+            </tr>
+            <tr>
+              <td>Bảo mật tự xóa mã OTP / Mật khẩu sau 60s &amp; Chế độ Ẩn danh</td>
+              <td class="no">✖ Lộ nguyên mật khẩu trong lịch sử</td>
+              <td class="yes">✔ Privacy Guard tự hủy + loại trừ KeePass/Bitwarden...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Ảnh Chụp Thực Tế Từ ClipFlow v1.0.0</h2>
+        <p>Bấm trực tiếp vào từng ảnh để phóng to xem chi tiết giao diện (hỗ trợ cả Chế độ Tối &amp; Chế độ Sáng, song ngữ VI / EN).</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="shot-card" onclick="openLightbox('assets/01_clipboard_pro_dark.png')">
+          <img src="assets/01_clipboard_pro_dark.png" alt="Smart Clipboard & VietQR Dark Mode" />
+          <div class="shot-caption">
+            <h4>Bộ nhớ tạm thông minh &amp; Giải mã VietQR</h4>
+            <p>Phân loại tự động, nhận diện tên app nguồn, giải mã ngân hàng + số tài khoản từ mã VietQR và xử lý nhanh 1-click.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/02_ocr_excel_light.png')">
+          <img src="assets/02_ocr_excel_light.png" alt="OCR Table to Excel Light Mode" />
+          <div class="shot-caption">
+            <h4>Tách Bảng Excel chuẩn dấu Tiếng Việt (Giao diện Sáng)</h4>
+            <p>Quét ảnh bảng có đường kẻ tự động xóa viền, giữ nguyên pixel sắc nét và xuất định dạng TSV dán thẳng vào Excel.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/03_snippets_expander.png')">
+          <img src="assets/03_snippets_expander.png" alt="Kho mẫu gõ tắt Snippets" />
+          <div class="shot-caption">
+            <h4>Kho Mẫu Gõ Tắt Toàn Hệ Thống</h4>
+            <p>Quản lý mẫu theo thư mục, chèn biến động ngày/giờ/clipboard và xem trước trực tiếp trước khi bung mẫu ở Zalo/Word/Excel.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/04_paste_stack.png')">
+          <img src="assets/04_paste_stack.png" alt="Paste Stack dán tuần tự" />
+          <div class="shot-caption">
+            <h4>Paste Stack — Dán Tuần Tự Hàng Loạt</h4>
+            <p>Bấm Alt+Shift+C gom liên tiếp nhiều trường rồi bấm Ctrl+Shift+V dán lần lượt 1→2→3→4, tự dừng khi hết hàng đợi.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/05_privacy_guard.png')">
+          <img src="assets/05_privacy_guard.png" alt="Khiên bảo mật Privacy Guard" />
+          <div class="shot-caption">
+            <h4>Khiên Bảo Mật Privacy Guard</h4>
+            <p>Tự động hủy mã OTP / mật khẩu sau 60 giây, quản lý danh sách phần mềm loại trừ và bật tắt chế độ Ẩn danh tức thì.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hotkeys">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Bộ Phím Tắt Tối Ưu Công Thái Học</h2>
+        <p>Thao tác hoàn toàn không cần rời bàn phím — tương thích mượt trên Windows 10 &amp; Windows 11.</p>
+      </div>
+      <div class="hk-grid">
+        <div class="hk-item">
+          <div class="kbd">Alt + V</div>
+          <span>Mở hoặc ẩn cửa sổ ClipFlow tức thì ở bất kỳ ứng dụng nào</span>
+        </div>
+        <div class="hk-item">
+          <div class="kbd">Alt + Shift + S</div>
+          <span>Chụp vùng màn hình đa màn hình → Quét OCR / Bảng Excel / Quét QR / Chụp ảnh</span>
+        </div>
+        <div class="hk-item">
+          <div class="kbd">Alt + Shift + C</div>
+          <span>Bật / Tắt thu thập hàng đợi Paste Stack kèm thanh Mini HUD góc phải</span>
+        </div>
+        <div class="hk-item">
+          <div class="kbd">Ctrl + Shift + V</div>
+          <span>Dán tuần tự mục kế tiếp trong Paste Stack (tự nhả phím khi hàng đợi trống)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Tải Về ClipFlow v1.0.0 Chính Thức Cho Windows</h2>
+        <p>Chọn phiên bản phù hợp với nhu cầu của bạn — hỗ trợ Windows 10 / 11 (x64), không cần cài Java hay .NET.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="dl-card featured">
+          <div>
+            <span class="dl-tag">KHUYÊN DÙNG CHO CÁ NHÂN</span>
+            <h3>Bộ Cài Đặt Windows (.exe)</h3>
+            <p>File cài đặt NSIS tiêu chuẩn siêu nhẹ (~4.16 MB), tạo shortcut màn hình, hỗ trợ tự khởi động cùng Windows và cập nhật mượt mà.</p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64-setup.exe">
+            ⬇ Tải ClipFlow_1.0.0_x64-setup.exe
+          </a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag">DOANH NGHIỆP / IT</span>
+            <h3>Bộ Cài Đặt MSI (.msi)</h3>
+            <p>Gói cài đặt chuẩn Microsoft Windows Installer (~5.62 MB), dễ dàng triển khai đồng loạt cho phòng ban, hỗ trợ kích hoạt 0-chạm <code>auto_activate.lic</code>.</p>
+          </div>
+          <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64_en-US.msi">
+            ⬇ Tải ClipFlow_1.0.0_x64_en-US.msi
+          </a>
+        </div>
+        <div class="dl-card">
+          <div>
+            <span class="dl-tag">KHÔNG CẦN CÀI ĐẶT</span>
+            <h3>Bản Portable (.exe)</h3>
+            <p>Một file chạy duy nhất (~11.46 MB), copy vào USB hoặc mở chạy trực tiếp trên bất kỳ máy tính Windows 10/11 nào không cần quyền Admin.</p>
+          </div>
+          <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_Portable.exe">
+            ⚡ Tải ClipFlow_1.0.0_Portable.exe
+          </a>
+        </div>
+      </div>
+
+      <div class="sha-box">
+        <strong>Xác thực toàn vẹn tệp tải về (SHA-256 Checksums — v1.0.0):</strong>
+        <code>0872077130944bde43b7f11f8a8c655c4c9ec40736f19412742054548d330da7  ClipFlow_1.0.0_x64-setup.exe
+bc161436f741b5e5aa63321a2278dc626963060bcf4291798a24d315d0bb2c5b  ClipFlow_1.0.0_x64_en-US.msi
+97397a63a751fff7179a10931d62eb2ae3dd8a0e19722ff05fffd54c47e91582  ClipFlow_1.0.0_Portable.exe</code>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top: 10px;">
+    <div class="container">
+      <div class="contact-bar">
+        <div>
+          <h3 style="font-size: 20px; margin-bottom: 6px;">Hỗ Trợ Kỹ Thuật &amp; Kích Hoạt Bản Quyền Pro / Doanh Nghiệp</h3>
+          <p style="font-size: 14px; color: var(--muted);">
+            Cần tư vấn cài đặt, hỗ trợ doanh nghiệp SME hoặc cấp mã bản quyền Ed25519 chính thức? Liên hệ trực tiếp qua Zalo hoặc Facebook.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://zalo.me/0972455784" target="_blank" rel="noopener">💬 Zalo: 0972.455.784</a>
+          <a class="btn btn-outline" href="https://www.facebook.com/tai.store.plus" target="_blank" rel="noopener">📘 Facebook: Tai Store Plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 ClipFlow — Phát triển bởi Tai Store Plus • Hệ sinh thái phần mềm Windows: <a href="https://tainv2508-ctrl.github.io/folioflow-releases/" target="_blank" rel="noopener">FolioFlow PDF</a> • <a href="https://github.com/tainv2508-ctrl/clipflow-releases/releases" target="_blank" rel="noopener">GitHub Releases</a></p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
