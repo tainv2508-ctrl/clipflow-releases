@@ -153,7 +153,7 @@
     .hk-item span { font-size: 13.5px; color: var(--muted); }
 
     /* DOWNLOAD */
-    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 16px; }
     .dl-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
@@ -210,29 +210,29 @@
         <a href="#download">Tải về</a>
         <a href="#contact">Hỗ trợ</a>
       </div>
-      <a class="btn btn-primary" href="#download">⬇ Tải ClipFlow v1.0.0</a>
+      <a class="btn btn-primary" href="#download">⬇ Tải ClipFlow v1.1.0</a>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
-      <div class="badge">✨ ClipFlow v1.0.0 • Windows 10 / 11 (64-bit) • Lõi Rust Native siêu nhẹ chỉ 4.16 MB</div>
+      <div class="badge">✨ ClipFlow v1.1.0 • Windows 10/11 &amp; macOS Universal (M1–M4 + Intel) • OCR 100% Offline</div>
       <h1>Bộ Nhớ Tạm Thông Minh, <span class="grad">Quick OCR Tiếng Việt</span> &amp; Gõ Tắt Toàn Hệ Thống</h1>
       <p class="lead">
-        Vượt xa hoàn toàn <code>Win + V</code> mặc định của Windows: Lưu lịch sử Clipboard vĩnh viễn không mất khi tắt máy, chụp vùng màn hình quét chữ Tiếng Việt chuẩn dấu &amp; tách bảng thẳng vào Excel, giải mã mã VietQR ngân hàng, gõ tắt mọi phần mềm và dán tuần tự hàng loạt chỉ với 1 phím tắt.
+        Vượt xa hoàn toàn <code>Win + V</code> mặc định: Lưu lịch sử Clipboard vĩnh viễn không mất khi tắt máy, chụp vùng màn hình quét chữ Tiếng Việt 100% Offline &amp; tách bảng thẳng vào Excel, giải mã mã VietQR ngân hàng, gõ tắt mọi phần mềm và dán tuần tự hàng loạt — chạy gốc siêu nhẹ trên cả <strong>Windows</strong> lẫn <strong>macOS</strong>.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64-setup.exe">
-          ⬇ Tải Bản Cài Đặt Windows (.exe — 4.16 MB)
+        <a class="btn btn-primary" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64-setup.exe">
+          ⬇ Tải cho Windows (.exe — 9.64 MB)
         </a>
-        <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_Portable.exe">
-          ⚡ Tải Bản Portable (Chạy ngay — 11.46 MB)
+        <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_universal.dmg">
+          🍎 Tải cho macOS Universal (.dmg — 24.09 MB)
         </a>
       </div>
       <div class="hero-meta">
         <span>✔ Song ngữ Tiếng Việt / English</span>
-        <span>✔ Dữ liệu lưu 100% cục bộ trên máy</span>
-        <span>✔ Khiên bảo mật tự xóa OTP/Mật khẩu</span>
+        <span>✔ OCR 100% Offline tích hợp sẵn</span>
+        <span>✔ Chạy gốc Windows 10/11 &amp; macOS 10.15–15</span>
         <span>✔ Tự động cập nhật chính thức từ GitHub</span>
       </div>
 
@@ -401,47 +401,80 @@
   <section id="download">
     <div class="container">
       <div class="sec-head">
-        <h2>Tải Về ClipFlow v1.0.0 Chính Thức Cho Windows</h2>
-        <p>Chọn phiên bản phù hợp với nhu cầu của bạn — hỗ trợ Windows 10 / 11 (x64), không cần cài Java hay .NET.</p>
+        <h2>Tải Về ClipFlow v1.1.0 Chính Thức (Windows &amp; macOS)</h2>
+        <p>Đã tích hợp sẵn trọn bộ mô hình OCR Tiếng Việt &amp; Tiếng Anh 100% Offline ngay bên trong bộ cài — không cần cài Java hay .NET.</p>
       </div>
       <div class="dl-grid">
         <div class="dl-card featured">
           <div>
-            <span class="dl-tag">KHUYÊN DÙNG CHO CÁ NHÂN</span>
+            <span class="dl-tag">WINDOWS — KHUYÊN DÙNG</span>
             <h3>Bộ Cài Đặt Windows (.exe)</h3>
-            <p>File cài đặt NSIS tiêu chuẩn siêu nhẹ (~4.16 MB), tạo shortcut màn hình, hỗ trợ tự khởi động cùng Windows và cập nhật mượt mà.</p>
+            <p>File cài đặt NSIS tiêu chuẩn (~9.64 MB, đã gộp sẵn OCR Offline Việt+Anh), tự tạo shortcut và hỗ trợ tự khởi động cùng Windows 10/11 (x64).</p>
           </div>
-          <a class="btn btn-primary" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64-setup.exe">
-            ⬇ Tải ClipFlow_1.0.0_x64-setup.exe
+          <a class="btn btn-primary" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64-setup.exe">
+            ⬇ Tải ClipFlow_1.1.0_x64-setup.exe
+          </a>
+        </div>
+        <div class="dl-card featured" style="border-color: rgba(129, 140, 248, 0.55);">
+          <div>
+            <span class="dl-tag" style="background: rgba(129,140,248,.18); color: #c7d2fe;">MACOS UNIVERSAL (M1–M4 + INTEL)</span>
+            <h3>Bộ Cài Đặt macOS (.dmg)</h3>
+            <p>Bản Universal chạy gốc cho cả máy Mac Apple Silicon (M1/M2/M3/M4) lẫn Mac Intel (~24.09 MB), tương thích macOS 10.15 Catalina đến macOS 15 Sequoia.</p>
+          </div>
+          <a class="btn btn-primary" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_universal.dmg">
+            🍎 Tải ClipFlow_1.1.0_universal.dmg
           </a>
         </div>
         <div class="dl-card">
           <div>
-            <span class="dl-tag">DOANH NGHIỆP / IT</span>
+            <span class="dl-tag">WINDOWS — DOANH NGHIỆP / IT</span>
             <h3>Bộ Cài Đặt MSI (.msi)</h3>
-            <p>Gói cài đặt chuẩn Microsoft Windows Installer (~5.62 MB), dễ dàng triển khai đồng loạt cho phòng ban, hỗ trợ kích hoạt 0-chạm <code>auto_activate.lic</code>.</p>
+            <p>Gói cài đặt chuẩn Microsoft Windows Installer (~11.08 MB), dễ triển khai đồng loạt cho phòng ban, hỗ trợ kích hoạt 0-chạm <code>auto_activate.lic</code>.</p>
           </div>
-          <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64_en-US.msi">
-            ⬇ Tải ClipFlow_1.0.0_x64_en-US.msi
+          <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64_en-US.msi">
+            ⬇ Tải ClipFlow_1.1.0_x64_en-US.msi
           </a>
         </div>
         <div class="dl-card">
           <div>
-            <span class="dl-tag">KHÔNG CẦN CÀI ĐẶT</span>
+            <span class="dl-tag">WINDOWS — KHÔNG CẦN CÀI ĐẶT</span>
             <h3>Bản Portable (.exe)</h3>
-            <p>Một file chạy duy nhất (~11.46 MB), copy vào USB hoặc mở chạy trực tiếp trên bất kỳ máy tính Windows 10/11 nào không cần quyền Admin.</p>
+            <p>Một file chạy duy nhất (~16.94 MB), copy vào USB hoặc mở chạy trực tiếp trên bất kỳ máy tính Windows 10/11 nào không cần quyền Admin.</p>
           </div>
-          <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_Portable.exe">
-            ⚡ Tải ClipFlow_1.0.0_Portable.exe
+          <a class="btn btn-outline" href="https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_Portable.exe">
+            ⚡ Tải ClipFlow_1.1.0_Portable.exe
           </a>
         </div>
       </div>
 
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px;">
+        <div class="sha-box" style="margin-top: 0; border-color: rgba(56, 189, 248, 0.35); background: rgba(14, 165, 233, 0.08);">
+          <strong style="color: #7dd3fc;">🛡️ Mở nhanh khi Windows SmartScreen hiện cảnh báo lần đầu:</strong>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #cbd5e1; line-height: 1.65;">
+            Do phần mềm độc lập chưa gắn chứng chỉ EV Microsoft, lần đầu chạy bộ cài Windows có thể hiện hộp thoại xanh <em>"Windows protected your PC"</em>:
+            <br />
+            <strong>Bước 1:</strong> Bấm chữ gạch chân <code>More info</code> (Thông tin thêm).
+            <br />
+            <strong>Bước 2:</strong> Bấm <code>Run anyway</code> (Vẫn chạy) để cài đặt bình thường.
+          </p>
+        </div>
+
+        <div class="sha-box" style="margin-top: 0; border-color: rgba(129, 140, 248, 0.35); background: rgba(99, 102, 241, 0.08);">
+          <strong style="color: #c7d2fe;">🍎 Cài đặt &amp; cấp quyền lần đầu trên macOS (Catalina → Sequoia):</strong>
+          <p style="margin: 8px 0 0; font-size: 13px; color: #cbd5e1; line-height: 1.65;">
+            <strong>Bước 1:</strong> Mở file <code>.dmg</code>, kéo <strong>ClipFlow</strong> vào <code>Applications</code>. Nếu macOS Gatekeeper chặn lần đầu, chạy 1 lệnh Terminal: <code>xattr -cr /Applications/ClipFlow.app</code> rồi mở lại.
+            <br />
+            <strong>Bước 2:</strong> Vào <em>System Settings → Privacy &amp; Security</em> bật <strong>Accessibility</strong> (tự dán &amp; gõ tắt) và <strong>Screen Recording</strong> (chụp OCR).
+          </p>
+        </div>
+      </div>
+
       <div class="sha-box">
-        <strong>Xác thực toàn vẹn tệp tải về (SHA-256 Checksums — v1.0.0):</strong>
-        <code>0872077130944bde43b7f11f8a8c655c4c9ec40736f19412742054548d330da7  ClipFlow_1.0.0_x64-setup.exe
-bc161436f741b5e5aa63321a2278dc626963060bcf4291798a24d315d0bb2c5b  ClipFlow_1.0.0_x64_en-US.msi
-97397a63a751fff7179a10931d62eb2ae3dd8a0e19722ff05fffd54c47e91582  ClipFlow_1.0.0_Portable.exe</code>
+        <strong>Xác thực toàn vẹn tệp tải về (SHA-256 Checksums — v1.1.0):</strong>
+        <code>fec64bdf125b2b7c3a62ca41c1d17a51e7fa0b25409881f768741b52e1106fb5  ClipFlow_1.1.0_x64-setup.exe
+d05fd3955ca882f7554e0c5184fe77be787a7442dc0b3d3ec6cce4ae936aac4e  ClipFlow_1.1.0_x64_en-US.msi
+47ccd7f126b4a3e72a7587206cafcd098896b2dabe4c4bf783381164b0a952a1  ClipFlow_1.1.0_Portable.exe
+85b17065de9ab69b02d9c5f3733fc3ccffaba39ecb128d263ed6450974f4b8f9  ClipFlow_1.1.0_universal.dmg</code>
       </div>
     </div>
   </section>

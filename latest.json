@@ -1,8 +1,11 @@
 {
-    "release_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/tag/v1.0.0",
-    "version":  "1.0.0",
-    "published_at":  "2026-12-29T07:03:23Z",
-    "download_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.0.0/ClipFlow_1.0.0_x64-setup.exe",
-    "notes_vi":  "ClipFlow v1.0.0 — Bộ nhớ tạm thông minh (Alt+V), Quét chữ OCR Tiếng Việt chuẩn dấu \u0026 Tách bảng Excel (Alt+Shift+S), Giải mã VietQR ngân hàng, Gõ tắt toàn hệ thống (/stk, /mst), Paste Stack dán tuần tự (Alt+Shift+C / Ctrl+Shift+V), Khiên bảo mật Privacy Guard \u0026 Bản quyền Ed25519.",
-    "notes":  "ClipFlow v1.0.0 — Smart Clipboard Manager, Vietnamese/English Quick OCR, Table-to-Excel TSV, VietQR Bank Decoder, System-Wide Snippet Text Expander, Sequential Paste Stack (Ctrl+Shift+V), Privacy Guard \u0026 Ed25519 Licensing."
+    "msi_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64_en-US.msi",
+    "pub_date":  "2026-12-31T05:55:17Z",
+    "release_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/tag/v1.1.0",
+    "notes_vi":  "Điểm mới v1.1.0: Chính thức hỗ trợ macOS Universal (.dmg cho cả Apple Silicon M1–M4 \u0026 Intel), OCR 100% Offline ngay từ giây đầu tiên, Màn hình chào mừng \u0026 Hướng dẫn nhanh (?), Sửa trực tiếp \u0026 Gắn nhãn gợi nhớ Clipboard, Sao lưu / Nhập bộ mẫu gõ tắt, Tùy chỉnh phím tắt toàn hệ thống và tối ưu tương thích bộ gõ Tiếng Việt.",
+    "version":  "1.1.0",
+    "notes":  "New in v1.1.0: Native macOS Universal (.dmg for Apple Silicon M1-M4 \u0026 Intel), 100% True Offline OCR bundled locally, First-run Onboarding \u0026 Quick Guide (?), In-place Clip Editing \u0026 Notes, Snippets Pack Backup/Import, Customizable Global Hotkeys, and smarter Vietnamese IME compatibility.",
+    "macos_dmg_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_universal.dmg",
+    "download_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64-setup.exe",
+    "portable_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_Portable.exe"
 }
