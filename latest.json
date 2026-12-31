@@ -1,11 +1,11 @@
 {
-    "msi_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64_en-US.msi",
-    "pub_date":  "2026-12-31T05:55:17Z",
-    "release_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/tag/v1.1.0",
-    "notes_vi":  "Điểm mới v1.1.0: Chính thức hỗ trợ macOS Universal (.dmg cho cả Apple Silicon M1–M4 \u0026 Intel), OCR 100% Offline ngay từ giây đầu tiên, Màn hình chào mừng \u0026 Hướng dẫn nhanh (?), Sửa trực tiếp \u0026 Gắn nhãn gợi nhớ Clipboard, Sao lưu / Nhập bộ mẫu gõ tắt, Tùy chỉnh phím tắt toàn hệ thống và tối ưu tương thích bộ gõ Tiếng Việt.",
-    "version":  "1.1.0",
-    "notes":  "New in v1.1.0: Native macOS Universal (.dmg for Apple Silicon M1-M4 \u0026 Intel), 100% True Offline OCR bundled locally, First-run Onboarding \u0026 Quick Guide (?), In-place Clip Editing \u0026 Notes, Snippets Pack Backup/Import, Customizable Global Hotkeys, and smarter Vietnamese IME compatibility.",
-    "macos_dmg_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_universal.dmg",
-    "download_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_x64-setup.exe",
-    "portable_url":  "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.1.0/ClipFlow_1.1.0_Portable.exe"
+  "version": "1.2.0",
+  "pub_date": "2026-12-31T08:55:00Z",
+  "release_url": "https://github.com/tainv2508-ctrl/clipflow-releases/releases/tag/v1.2.0",
+  "download_url": "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.2.0/ClipFlow_1.2.0_x64-setup.exe",
+  "msi_url": "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.2.0/ClipFlow_1.2.0_x64_en-US.msi",
+  "portable_url": "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.2.0/ClipFlow_1.2.0_Portable.exe",
+  "macos_dmg_url": "https://github.com/tainv2508-ctrl/clipflow-releases/releases/download/v1.2.0/ClipFlow_1.2.0_universal.dmg",
+  "notes_vi": "Điểm mới v1.2.0: Tích hợp sẵn Thư viện 85 mẫu gõ tắt theo ngành cài 1-Click ngay trong ứng dụng (30 mẫu Kế toán & Hành chính, 30 mẫu Sales & CSKH Zalo/Shopee, 25 mẫu Email & HR Văn phòng — xem trước nội dung và cài từng mẫu hoặc trọn bộ không cần đụng tệp JSON), đồng thời hỗ trợ định dạng tệp sao lưu .clipflow thân thiện (vẫn tương thích .json).",
+  "notes": "New in v1.2.0: Built-in 85-Template Industry Snippet Library right inside Snippets (30 Accounting & Admin, 30 Sales & CSKH, 25 Office Email & HR templates — preview and install individual templates or full packs in 1 click without touching JSON files), plus friendly .clipflow backup packs (backward-compatible with .json)."
 }
